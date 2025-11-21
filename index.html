@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAKTI - Sistem Akuntabilitas Keuangan Negara Transparan dan Informatif</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --primary-light: #534bae;
+            --primary-dark: #000051;
+            --secondary: #00b0ff;
+            --accent: #00e676;
+            --light: #f5f5f5;
+            --dark: #212121;
+            --text: #333333;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background-color: var(--accent);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 35, 126, 0.85), rgba(26, 35, 126, 0.9)), url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 100px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .acronym {
+            background-color: rgba(0, 230, 118, 0.2);
+            padding: 15px 30px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 20px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .acronym h3 {
+            margin-bottom: 5px;
+            color: var(--accent);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            background-color: #00c853;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Overview Section */
+        .overview {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+        }
+
+        .overview-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .overview-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .overview-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .overview-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .overview-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Charts Section */
+        .charts {
+            padding: 100px 0;
+            background-color: #f5f7fa;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+        }
+
+        .chart-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-container h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        /* Taxpayers Section */
+        .taxpayers {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .taxpayers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .taxpayer-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .taxpayer-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .taxpayer-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .taxpayer-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .taxpayer-amount {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .taxpayer-date {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Upload Section */
+        .upload {
+            padding: 100px 0;
+            background-color: #f5f7fa;
+        }
+
+        .upload-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .upload-form {
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0, 176, 255, 0.2);
+        }
+
+        .file-upload {
+            border: 2px dashed #bdc3c7;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .file-upload:hover {
+            border-color: var(--secondary);
+        }
+
+        .file-upload i {
+            font-size: 3rem;
+            color: #bdc3c7;
+            margin-bottom: 1rem;
+        }
+
+        .file-upload p {
+            margin-bottom: 0.5rem;
+        }
+
+        .file-upload span {
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        /* Blockchain Section */
+        .blockchain {
+            padding: 100px 0;
+            background-color: var(--dark);
+            color: white;
+        }
+
+        .blockchain-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .blockchain-text h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .blockchain-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .blockchain-visual {
+            position: relative;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .blockchain-node {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px rgba(0, 230, 118, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        .blockchain-node:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .blockchain-node:nth-child(2) {
+            top: 10%;
+            right: 20%;
+            animation-delay: 0.5s;
+        }
+
+        .blockchain-node:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 1s;
+        }
+
+        .blockchain-node:nth-child(4) {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 1.5s;
+        }
+
+        .blockchain-node:nth-child(5) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 2s;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(0, 230, 118, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 230, 118, 0);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: var(--shadow);
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 0;
+                text-align: center;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 0.8rem 0;
+            }
+
+            .hero {
+                padding: 150px 0 80px;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 10px 25px;
+            }
+
+            .overview-card, .upload-container, .chart-container {
+                padding: 1.5rem;
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">S</div>
+                    <div class="logo-text">
+                        <h1>SAKTI</h1>
+                        <span>Sistem Akuntabilitas Keuangan Negara</span>
+                    </div>
+                </div>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#charts">Laporan Keuangan</a></li>
+                        <li><a href="#taxpayers">Pembayar Pajak</a></li>
+                        <li><a href="#upload">Upload Bukti</a></li>
+                        <li><a href="#blockchain">Blockchain</a></li>
+                        <li><a href="#" class="btn">Login</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Welcome to Platform Keuangan Negara</h2>
+            <p>Transparansi dan Akuntabilitas</p>
+            <h1 style="font-size: 4rem; margin: 20px 0; color: var(--accent);">SAKTI</h1>
+            <div class="acronym">
+                <h3>Sistem Akuntabilitas Keuangan Negara Transparan dan Informatif</h3>
+                <p>Platform digital untuk memantau penggunaan pajak dan anggaran negara secara transparan dengan teknologi blockchain.</p>
+            </div>
+            <div style="margin-top: 30px;">
+                <a href="#overview" class="btn">Pelajari Lebih Lanjut</a>
+                <a href="#upload" class="btn btn-secondary">Upload Bukti Pajak</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class="overview" id="overview">
+        <div class="container">
+            <div class="section-title">
+                <h2>Overview SAKTI</h2>
+                <p>Sistem Akuntabilitas Keuangan Negara Transparan dan Informatif (SAKTI) adalah platform inovatif untuk memastikan transparansi dan akuntabilitas pengelolaan keuangan negara.</p>
+            </div>
+            <div class="overview-content">
+                <div class="overview-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Anggaran Negara</h3>
+                    <p>Memantau alokasi dan realisasi anggaran negara untuk berbagai sektor pembangunan.</p>
+                </div>
+                <div class="overview-card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Penerimaan Pajak</h3>
+                    <p>Data lengkap tentang penerimaan pajak dan kontribusinya terhadap pembangunan nasional.</p>
+                </div>
+                <div class="overview-card">
+                    <i class="fas fa-university"></i>
+                    <h3>Penggunaan Dana</h3>
+                    <p>Transparansi penggunaan dana negara untuk program-program kesejahteraan masyarakat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts" id="charts">
+        <div class="container">
+            <div class="section-title">
+                <h2>Laporan Keuangan Negara</h2>
+                <p>Visualisasi data keuangan negara untuk memudahkan pemantauan dan analisis</p>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Alokasi Anggaran per Sektor</h3>
+                    <canvas id="budgetChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Realisasi Anggaran Triwulan 2023</h3>
+                    <canvas id="realizationChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Taxpayers Section -->
+    <section class="taxpayers" id="taxpayers">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pembayar Pajak Terkini</h2>
+                <p>Warga negara yang telah berkontribusi untuk pembangunan melalui pembayaran pajak</p>
+            </div>
+            <div class="taxpayers-grid" id="taxpayers-list">
+                <!-- Data pembayar pajak akan dimuat di sini -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload" id="upload">
+        <div class="container">
+            <div class="section-title">
+                <h2>Upload Bukti Pembayaran Pajak</h2>
+                <p>Jika data pembayaran Anda belum muncul, silakan upload bukti pembayaran pajak</p>
+            </div>
+            <div class="upload-container">
+                <form class="upload-form" id="upload-form">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input type="text" id="name" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="npwp">NPWP</label>
+                        <input type="text" id="npwp" placeholder="Masukkan NPWP" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Jumlah Pembayaran</label>
+                        <input type="number" id="amount" placeholder="Masukkan jumlah pembayaran" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Keterangan</label>
+                        <textarea id="description" rows="3" placeholder="Tambahkan keterangan (opsional)"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Bukti Pembayaran</label>
+                        <div class="file-upload" id="file-upload-area">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Seret file ke sini atau <span>klik untuk memilih</span></p>
+                            <p class="file-info">Format: JPG, PNG, PDF (Maks. 5MB)</p>
+                            <input type="file" id="receipt" accept=".jpg,.jpeg,.png,.pdf" hidden>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Submit Bukti Pembayaran</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blockchain Section -->
+    <section class="blockchain" id="blockchain">
+        <div class="container">
+            <div class="blockchain-content">
+                <div class="blockchain-text">
+                    <h2>Teknologi Blockchain untuk Transparansi</h2>
+                    <p>Dengan menggunakan teknologi blockchain, setiap transaksi keuangan negara dicatat secara permanen, transparan, dan tidak dapat diubah.</p>
+                    <p>Setiap pembayaran pajak yang Anda lakukan akan tercatat dalam sistem blockchain SAKTI, memastikan bahwa kontribusi Anda dapat dilacak dan digunakan untuk kepentingan publik.</p>
+                    <a href="#" class="btn">Lihat Blockchain Explorer</a>
+                </div>
+                <div class="blockchain-visual">
+                    <div class="blockchain-node">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="blockchain-node">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="blockchain-node">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="blockchain-node">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="blockchain-node">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SAKTI</h3>
+                    <p>Sistem Akuntabilitas Keuangan Negara Transparan dan Informatif untuk memastikan akuntabilitas dan partisipasi publik dalam pengelolaan anggaran.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Menu Utama</h3>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#charts">Laporan Keuangan</a></li>
+                        <li><a href="#taxpayers">Pembayar Pajak</a></li>
+                        <li><a href="#upload">Upload Bukti</a></li>
+                        <li><a href="#blockchain">Blockchain</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Layanan</h3>
+                    <ul>
+                        <li><a href="#">Cek Status Pajak</a></li>
+                        <li><a href="#">Laporan Keuangan</a></li>
+                        <li><a href="#">Alokasi Anggaran</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Merdeka No. 1, Jakarta</li>
+                        <li><i class="fas fa-phone"></i> (021) 1234-5678</li>
+                        <li><i class="fas fa-envelope"></i> info@sakti.go.id</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 SAKTI - Sistem Akuntabilitas Keuangan Negara Transparan dan Informatif. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+
+        // File Upload Area
+        const fileUploadArea = document.getElementById('file-upload-area');
+        const fileInput = document.getElementById('receipt');
+        const fileInfo = document.querySelector('.file-info');
+
+        fileUploadArea.addEventListener('click', function() {
+            fileInput.click();
+        });
+
+        fileUploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = '#00b0ff';
+            fileUploadArea.style.backgroundColor = 'rgba(0, 176, 255, 0.1)';
+        });
+
+        fileUploadArea.addEventListener('dragleave', function() {
+            fileUploadArea.style.borderColor = '#bdc3c7';
+            fileUploadArea.style.backgroundColor = 'transparent';
+        });
+
+        fileUploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = '#bdc3c7';
+            fileUploadArea.style.backgroundColor = 'transparent';
+            
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                updateFileInfo();
+            }
+        });
+
+        fileInput.addEventListener('change', updateFileInfo);
+
+        function updateFileInfo() {
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                fileInfo.textContent = `File: ${file.name} (${formatFileSize(file.size)})`;
+                fileInfo.style.color = '#00e676';
+            } else {
+                fileInfo.textContent = 'Format: JPG, PNG, PDF (Maks. 5MB)';
+                fileInfo.style.color = '';
+            }
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Form Submission
+        document.getElementById('upload-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const npwp = document.getElementById('npwp').value;
+            const amount = document.getElementById('amount').value;
+            const description = document.getElementById('description').value;
+            const receipt = document.getElementById('receipt').files[0];
+            
+            if (!receipt) {
+                alert('Silakan pilih file bukti pembayaran.');
+                return;
+            }
+            
+            // Simulasi upload ke blockchain
+            alert(`Terima kasih, ${name}! Bukti pembayaran pajak Anda telah diterima dan akan diproses. Data akan dicatat dalam sistem blockchain SAKTI.`);
+            
+            // Reset form
+            document.getElementById('upload-form').reset();
+            fileInfo.textContent = 'Format: JPG, PNG, PDF (Maks. 5MB)';
+            fileInfo.style.color = '';
+            
+            // Tambahkan ke daftar pembayar pajak
+            addTaxpayer(name, amount);
+        });
+
+        // Data Pembayar Pajak (simulasi)
+        const taxpayersData = [
+            { name: 'Ahmad Santoso', amount: 'Rp 5.250.000', date: '15 Okt 2023' },
+            { name: 'Siti Rahayu', amount: 'Rp 3.750.000', date: '14 Okt 2023' },
+            { name: 'Budi Prasetyo', amount: 'Rp 8.100.000', date: '13 Okt 2023' },
+            { name: 'Dewi Lestari', amount: 'Rp 4.500.000', date: '12 Okt 2023' },
+            { name: 'Rizki Maulana', amount: 'Rp 6.300.000', date: '11 Okt 2023' },
+            { name: 'Maya Sari', amount: 'Rp 2.850.000', date: '10 Okt 2023' },
+            { name: 'Hendra Wijaya', amount: 'Rp 7.200.000', date: '9 Okt 2023' },
+            { name: 'Fitriani', amount: 'Rp 3.900.000', date: '8 Okt 2023' }
+        ];
+
+        function loadTaxpayers() {
+            const taxpayersList = document.getElementById('taxpayers-list');
+            taxpayersList.innerHTML = '';
+            
+            taxpayersData.forEach(taxpayer => {
+                const card = document.createElement('div');
+                card.className = 'taxpayer-card';
+                
+                const firstLetter = taxpayer.name.charAt(0);
+                
+                card.innerHTML = `
+                    <div class="taxpayer-avatar">${firstLetter}</div>
+                    <div class="taxpayer-name">${taxpayer.name}</div>
+                    <div class="taxpayer-amount">${taxpayer.amount}</div>
+                    <div class="taxpayer-date">${taxpayer.date}</div>
+                `;
+                
+                taxpayersList.appendChild(card);
+            });
+        }
+
+        function addTaxpayer(name, amount) {
+            const currentDate = new Date();
+            const formattedDate = `${currentDate.getDate()} ${getMonthName(currentDate.getMonth())} ${currentDate.getFullYear()}`;
+            const formattedAmount = `Rp ${parseInt(amount).toLocaleString('id-ID')}`;
+            
+            taxpayersData.unshift({
+                name: name,
+                amount: formattedAmount,
+                date: formattedDate
+            });
+            
+            loadTaxpayers();
+        }
+
+        function getMonthName(monthIndex) {
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            return months[monthIndex];
+        }
+
+        // Initialize Charts
+        function initializeCharts() {
+            // Budget Allocation Chart
+            const budgetCtx = document.getElementById('budgetChart').getContext('2d');
+            const budgetChart = new Chart(budgetCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Pendidikan', 'Kesehatan', 'Infrastruktur', 'Pertahanan', 'Sosial', 'Lainnya'],
+                    datasets: [{
+                        data: [25, 15, 20, 10, 12, 18],
+                        backgroundColor: [
+                            '#1a237e',
+                            '#283593',
+                            '#303f9f',
+                            '#3949ab',
+                            '#3f51b5',
+                            '#7986cb'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // Budget Realization Chart
+            const realizationCtx = document.getElementById('realizationChart').getContext('2d');
+            const realizationChart = new Chart(realizationCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Triwulan I', 'Triwulan II', 'Triwulan III', 'Triwulan IV'],
+                    datasets: [{
+                        label: 'Realisasi (%)',
+                        data: [75, 82, 65, 45],
+                        backgroundColor: '#00e676',
+                        borderColor: '#00c853',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTaxpayers();
+            initializeCharts();
+        });
+    </script>
+</body>
+</html>
